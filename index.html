@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد أضحى مبارك - حسناء</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 900px;
+    height: 600px;
+    overflow: hidden;
+    background: #0d1f0f;
+    font-family: 'Noto Naskh Arabic', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 900px;
+    height: 600px;
+    position: relative;
+    background: linear-gradient(135deg, #0a1a0c 0%, #1a3d20 40%, #0f2a14 70%, #071209 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Starry sky */
+  .stars {
+    position: absolute;
+    inset: 0;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Moon */
+  .moon {
+    position: absolute;
+    top: 30px;
+    left: 60px;
+    width: 80px;
+    height: 80px;
+    animation: moonGlow 3s ease-in-out infinite alternate;
+  }
+  .moon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f5e6a0, #d4a843);
+    box-shadow: 0 0 30px 10px rgba(212,168,67,0.4), 0 0 60px 20px rgba(212,168,67,0.15);
+  }
+  .moon-cut {
+    position: absolute;
+    top: 8px;
+    left: 18px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #0d1f10;
+  }
+  @keyframes moonGlow {
+    from { filter: brightness(0.9); }
+    to { filter: brightness(1.1); }
+  }
+
+  /* Mosque silhouette */
+  .mosque {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+  }
+  .mosque svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Geometric border */
+  .geo-border {
+    position: absolute;
+    inset: 15px;
+    border: 2px solid rgba(212,168,67,0.5);
+    pointer-events: none;
+    animation: borderPulse 4s ease-in-out infinite alternate;
+  }
+  .geo-border::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(212,168,67,0.25);
+  }
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-color: #d4a843;
+    border-style: solid;
+  }
+  .corner.tl { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+  .corner.tr { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+  .corner.bl { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+  .corner.br { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+
+  @keyframes borderPulse {
+    from { box-shadow: inset 0 0 20px rgba(212,168,67,0.05); }
+    to { box-shadow: inset 0 0 40px rgba(212,168,67,0.12); }
+  }
+
+  /* Lanterns */
+  .lantern {
+    position: absolute;
+    top: -10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: swing 4s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  .lantern:nth-child(2) { animation-delay: -1.3s; }
+  .lantern:nth-child(3) { animation-delay: -2.6s; }
+  .lantern-string {
+    width: 1px;
+    height: 30px;
+    background: rgba(212,168,67,0.7);
+  }
+  .lantern-body {
+    width: 28px;
+    height: 40px;
+    border-radius: 4px 4px 6px 6px;
+    position: relative;
+    box-shadow: 0 0 15px 5px currentColor;
+  }
+  .lantern-body::before {
+    content: '';
+    position: absolute;
+    top: -6px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 8px;
+    border-radius: 2px;
+    background: inherit;
+    filter: brightness(1.2);
+  }
+  .lantern-body::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: 50%; transform: translateX(-50%);
+    width: 8px; height: 10px;
+    background: rgba(212,168,67,0.6);
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  }
+  .l1 { left: 80px; color: rgba(212,100,67,0.5); }
+  .l1 .lantern-body { background: linear-gradient(to bottom, #c0392b, #8e1010); }
+  .l2 { left: 130px; color: rgba(67,140,212,0.5); }
+  .l2 .lantern-body { background: linear-gradient(to bottom, #2980b9, #1a5276); }
+  .l3 { right: 90px; color: rgba(155,212,67,0.4); }
+  .l3 .lantern-body { background: linear-gradient(to bottom, #27ae60, #1a7a40); }
+
+  @keyframes swing {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+
+  /* Floating particles */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,67,0.8), transparent);
+    animation: float var(--dur) ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(-120px) scale(0.3); opacity: 0; }
+  }
+
+  /* Main content */
+  .content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px 40px 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eid-badge {
+    background: linear-gradient(135deg, rgba(212,168,67,0.2), rgba(212,168,67,0.05));
+    border: 1px solid rgba(212,168,67,0.6);
+    border-radius: 40px;
+    padding: 6px 24px;
+    font-size: 13px;
+    color: #d4a843;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .main-title {
+    font-family: 'Amiri', serif;
+    font-size: 68px;
+    font-weight: 700;
+    color: #d4a843;
+    line-height: 1.1;
+    text-shadow: 0 0 40px rgba(212,168,67,0.5), 0 2px 4px rgba(0,0,0,0.5);
+    animation: fadeDown 1s 0.2s ease both;
+  }
+
+  .subtitle {
+    font-family: 'Amiri', serif;
+    font-size: 32px;
+    color: rgba(212,168,67,0.8);
+    animation: fadeDown 1s 0.4s ease both;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 320px;
+    animation: fadeDown 1s 0.5s ease both;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(212,168,67,0.6));
+  }
+  .divider-line.right {
+    background: linear-gradient(to right, transparent, rgba(212,168,67,0.6));
+  }
+  .divider-gem {
+    width: 8px; height: 8px;
+    background: #d4a843;
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(212,168,67,0.8);
+  }
+
+  .name {
+    font-family: 'Amiri', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255,255,255,0.3);
+    animation: fadeDown 1s 0.6s ease both;
+  }
+
+  .message {
+    font-size: 18px;
+    color: rgba(220, 255, 220, 0.85);
+    line-height: 1.9;
+    max-width: 500px;
+    animation: fadeDown 1s 0.8s ease both;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+
+  .arabic-ornament {
+    font-size: 28px;
+    color: rgba(212,168,67,0.6);
+    animation: fadeDown 1s 1s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Moon -->
+  <div class="moon">
+    <div class="moon-circle"></div>
+    <div class="moon-cut"></div>
+  </div>
+
+  <!-- Lanterns -->
+  <div class="lantern l1"><div class="lantern-string"></div><div class="lantern-body"></div></div>
+  <div class="lantern l2"><div class="lantern-string"></div><div class="lantern-body"></div></div>
+  <div class="lantern l3"><div class="lantern-string"></div><div class="lantern-body"></div></div>
+
+  <!-- Geometric border -->
+  <div class="geo-border"></div>
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- Particles -->
+  <div id="particles"></div>
+
+  <!-- Mosque silhouette -->
+  <div class="mosque">
+    <svg viewBox="0 0 900 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mosqueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a4d25" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#0a1f0c" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+      <!-- Base ground -->
+      <rect x="0" y="160" width="900" height="40" fill="url(#mosqueGrad)"/>
+      <!-- Main building -->
+      <rect x="300" y="90" width="300" height="70" fill="url(#mosqueGrad)"/>
+      <!-- Main dome -->
+      <ellipse cx="450" cy="90" rx="80" ry="55" fill="url(#mosqueGrad)"/>
+      <!-- Dome finial -->
+      <rect x="447" y="38" width="6" height="18" fill="#1a4d25" opacity="0.9"/>
+      <polygon points="450,30 454,40 446,40" fill="#d4a843" opacity="0.7"/>
+      <!-- Left minaret -->
+      <rect x="270" y="50" width="22" height="110" fill="url(#mosqueGrad)"/>
+      <ellipse cx="281" cy="50" rx="11" ry="18" fill="url(#mosqueGrad)"/>
+      <rect x="279" y="32" width="4" height="14" fill="#1a4d25" opacity="0.9"/>
+      <polygon points="281,26 284,34 278,34" fill="#d4a843" opacity="0.7"/>
+      <!-- Right minaret -->
+      <rect x="608" y="50" width="22" height="110" fill="url(#mosqueGrad)"/>
+      <ellipse cx="619" cy="50" rx="11" ry="18" fill="url(#mosqueGrad)"/>
+      <rect x="617" y="32" width="4" height="14" fill="#1a4d25" opacity="0.9"/>
+      <polygon points="619,26 622,34 616,34" fill="#d4a843" opacity="0.7"/>
+      <!-- Side domes -->
+      <ellipse cx="350" cy="100" rx="40" ry="28" fill="url(#mosqueGrad)"/>
+      <ellipse cx="550" cy="100" rx="40" ry="28" fill="url(#mosqueGrad)"/>
+      <!-- Side buildings -->
+      <rect x="155" y="120" width="145" height="40" fill="url(#mosqueGrad)"/>
+      <rect x="600" y="120" width="145" height="40" fill="url(#mosqueGrad)"/>
+      <!-- Far left/right -->
+      <rect x="0" y="140" width="155" height="20" fill="url(#mosqueGrad)"/>
+      <rect x="745" y="140" width="155" height="20" fill="url(#mosqueGrad)"/>
+      <!-- Arches - main -->
+      <path d="M380,160 Q380,130 410,130 Q440,130 440,160" fill="#0d1f10" opacity="0.7"/>
+      <path d="M460,160 Q460,130 490,130 Q520,130 520,160" fill="#0d1f10" opacity="0.7"/>
+      <!-- Windows lit -->
+      <rect x="420" y="100" width="16" height="20" rx="8" fill="#d4a843" opacity="0.3"/>
+      <rect x="464" y="100" width="16" height="20" rx="8" fill="#d4a843" opacity="0.3"/>
+      <!-- Glow under mosque -->
+      <ellipse cx="450" cy="162" rx="200" ry="8" fill="#d4a843" opacity="0.06"/>
+    </svg>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="eid-badge">✦ بمناسبة ✦</div>
+    <div class="main-title">عيد الأضحى</div>
+    <div class="subtitle">المبارك</div>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-gem"></div>
+      <div class="divider-line right"></div>
+    </div>
+    <div class="name">حسناء</div>
+    <div class="message">
+      كل عام وأنتِ بخير وسعادة<br>
+      أعاده الله عليكِ بالصحة والهناء<br>
+      وتقبّل الله منّا ومنكم صالح الأعمال
+    </div>
+    <div class="arabic-ornament">❧ ﷽ ❧</div>
+  </div>
+
+</div>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*70}%;
+    left:${Math.random()*100}%;
+    --d:${1.5+Math.random()*3}s;
+    animation-delay:${Math.random()*4}s;
+    opacity:${0.3+Math.random()*0.7};
+  `;
+  starsEl.appendChild(s);
+}
+
+// Generate particles
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 5 + 2;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    bottom:${Math.random()*200}px;
+    left:${Math.random()*100}%;
+    --dur:${3+Math.random()*5}s;
+    animation-delay:${Math.random()*6}s;
+  `;
+  particlesEl.appendChild(p);
+}
+</script>
+</body>
+</html>
